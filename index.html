@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Nupur ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Patrick+Hand&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+    font-family:'Indie Flower',cursive;
+    background:linear-gradient(135deg,#FFF8DC,#FFB6C1,#E6E6FA,#FFD700);
+}
+
+body{
+    position:relative;
+}
+
+/* Floating decorations */
+
+.decorations{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.float{
+    position:absolute;
+    font-size:24px;
+    animation:float 12s linear infinite;
+    opacity:.7;
+}
+
+.float:nth-child(1){left:5%;animation-duration:14s;}
+.float:nth-child(2){left:15%;animation-duration:11s;}
+.float:nth-child(3){left:25%;animation-duration:13s;}
+.float:nth-child(4){left:35%;animation-duration:15s;}
+.float:nth-child(5){left:45%;animation-duration:10s;}
+.float:nth-child(6){left:55%;animation-duration:16s;}
+.float:nth-child(7){left:65%;animation-duration:12s;}
+.float:nth-child(8){left:75%;animation-duration:14s;}
+.float:nth-child(9){left:85%;animation-duration:11s;}
+.float:nth-child(10){left:95%;animation-duration:13s;}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+
+/* Pages */
+
+.page{
+    min-height:100vh;
+    width:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:40px 20px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+    animation:fade .6s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Headings */
+
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(3rem,8vw,6rem);
+    color:#800020;
+    text-shadow:3px 3px 0 rgba(255,255,255,.5);
+}
+
+h2{
+    font-size:clamp(2rem,5vw,4rem);
+    color:#A52A2A;
+    margin-bottom:25px;
+}
+
+p{
+    font-size:1.4rem;
+    line-height:1.8;
+    color:#5a2d0c;
+}
+
+/* Buttons */
+
+.btn-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:30px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:15px 28px;
+    border-radius:999px;
+    font-size:1.15rem;
+    font-family:'Patrick Hand',cursive;
+    background:linear-gradient(135deg,#FF69B4,#FFD700);
+    color:white;
+    transition:.35s;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+button:hover{
+    transform:translateY(-6px) scale(1.05);
+    box-shadow:0 12px 22px rgba(0,0,0,.25);
+}
+
+.prev{
+    margin-top:35px;
+    background:linear-gradient(135deg,#800020,#FF69B4);
+}
+
+/* PAGE 3 */
+
+.congrats-page{
+    background:
+    radial-gradient(circle at top left,#FFD700 0%,transparent 30%),
+    radial-gradient(circle at top right,#FF69B4 0%,transparent 30%),
+    linear-gradient(135deg,#FFF8DC,#FFB6C1,#FFD700);
+}
+
+.balloons{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+/* PAGE 4 */
+
+.love-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    width:min(1000px,100%);
+    margin-bottom:35px;
+}
+
+.love-gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:25px;
+    border:6px solid white;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.love-text{
+    max-width:900px;
+    background:rgba(255,255,255,.65);
+    backdrop-filter:blur(6px);
+    padding:25px;
+    border-radius:25px;
+}
+
+.love-text p{
+    margin-bottom:20px;
+}
+
+/* PAGE 5 */
+
+.collage-wrapper{
+    width:100%;
+    max-width:1300px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+}
+
+.photo{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:20px;
+    border:5px solid white;
+    transform:rotate(var(--rot));
+    transition:.3s;
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+
+.photo:hover{
+    transform:scale(1.08) rotate(0deg);
+}
+
+.center-message{
+    width:min(500px,95%);
+    padding:28px;
+    border-radius:30px;
+    background:linear-gradient(
+        135deg,
+        rgba(255,248,220,.95),
+        rgba(255,182,193,.95)
+    );
+    border:4px dashed #FF69B4;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.center-message p{
+    font-size:1.5rem;
+    color:#800020;
+}
+
+/* cute page labels */
+
+.sparkle{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:2rem;
+}
+
+.footer-hearts{
+    margin-top:20px;
+    font-size:1.8rem;
+}
+
+
+/* NEW PAGE 4 */
+
+.reason-card{
+    width:min(700px,90%);
+    min-height:180px;
+    margin:30px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.85);
+    border-radius:30px;
+    border:4px dashed #FF69B4;
+    font-size:1.6rem;
+    color:#800020;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.not-enough{margin-top:30px;}
+
+/* PAGE 5 NOTES */
+
+.notes-container{
+    max-width:1200px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.love-note{
+    width:220px;
+    min-height:140px;
+    padding:20px;
+    background:linear-gradient(135deg,#FFF8DC,#FFB6C1);
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#800020;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+.ending-message{
+    max-width:800px;
+    margin-top:40px;
+    font-size:1.8rem;
+    color:#800020;
+}
+
+
+@media(max-width:768px){
+
+    p{
+        font-size:1.2rem;
+    }
+
+    .photo{
+        width:120px;
+        height:120px;
+    }
+
+    .center-message p{
+        font-size:1.2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="decorations">
+    <div class="float">♥</div>
+    <div class="float">✿</div>
+    <div class="float">✦</div>
+    <div class="float">💖</div>
+    <div class="float">🌸</div>
+    <div class="float">✨</div>
+    <div class="float">♥</div>
+    <div class="float">✿</div>
+    <div class="float">💛</div>
+    <div class="float">✨</div>
+</div>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+    <div class="sparkle">✦ ✿ ♥</div>
+
+    <h1>To my Nupur</h1>
+
+    <div class="footer-hearts">💖 🌸 💛 🌸 💖</div>
+
+    <button onclick="showPage('page2')" style="margin-top:40px;">
+        Next →
+    </button>
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+    <h2>You know how much I love you...</h2>
+
+    <div class="btn-container">
+        <button onclick="showPage('page3')">
+            Congratulations 🎉🎉🎊🎊
+        </button>
+
+        <button onclick="showPage('page4')">
+            My love for you..
+        </button>
+
+        <button onclick="showPage('page6')">
+            Tinkudidas &lt;3
+        </button>
+    </div>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page congrats-page" id="page3">
+
+    <div class="balloons">🎈 🎈 🎈</div>
+
+    <h2>COngratulationsssssssssss</h2>
+
+    <p style="max-width:900px;">
+        Congratulations for getting into KC college, I know how much it means to you.
+        You worked very hard for this and really deserve it.
+        Now say forehead (irl) for a surprise hehe.
+    </p>
+
+    <button class="prev" onclick="showPage('page2')">
+        ← Previous
+    </button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<h2>Three Things I Love About You ❤️</h2>
+
+<div class="btn-container">
+<button onclick="showReason(1)">First 🌸</button>
+<button onclick="showReason(2)">Second ✨</button>
+<button onclick="showReason(3)">Third 💖</button>
+</div>
+
+<div id="reasonCard" class="reason-card">
+Click a button above ❤️
+</div>
+
+<div class="not-enough">
+<h3>3?</h3>
+<h2>Nope. That's not enough.</h2>
+<button onclick="showPage('page5')">There's a lot more... →</button>
+</div>
+
+<button class="prev" onclick="showPage('page2')">← Previous</button>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+<h2>Things I Love About You ❤️</h2>
+
+<div class="notes-container">
+
+<!-- DUPLICATE ANY love-note BLOCK TO ADD MORE REASONS -->
+
+<div class="love-note">Your eyes</div>
+<div class="love-note">Your face</div>
+<div class="love-note">Your personality</div>
+<div class="love-note">Your care</div>
+<div class="love-note">Your contagious laugh</div>
+<div class="love-note">Nicknames you've given me</div>
+<div class="love-note">Your kindness</div>
+<div class="love-note">Your creativity</div>
+<div class="love-note">Your confidence</div>
+<div class="love-note">Your determination</div>
+<div class="love-note">Your loyalty</div>
+<div class="love-note">Your love for animals</div>
+<div class="love-note">Your curiosity</div>
+<div class="love-note">Your compassion</div>
+<div class="love-note">Your unique perspective</div>
+<div class="love-note">Your voice</div>
+<div class="love-note">Your warmth</div>
+<div class="love-note">Your hairstyle</div>
+<div class="love-note">Your empathy</div>
+<div class="love-note">Your sympathy</div>
+<div class="love-note">You just being you ughhhh</div>
+
+</div>
+
+<div class="ending-message">
+And somehow even after all of these, I still feel like I'm missing a hundred more ❤ I love you thousands️
+</div>
+
+<button class="prev" onclick="showPage('page4')">← Previous</button>
+
+</section>
+
+<!-- PAGE 6 -->
+
+
+<section class="page" id="page6">
+
+    <h2>Tinkudidas ❤️</h2>
+
+    <div class="collage-wrapper">
+
+        <img src="image1.jpeg" class="photo" style="--rot:-8deg">
+        <img src="image2.jpeg" class="photo" style="--rot:6deg">
+        <img src="image3.jpeg" class="photo" style="--rot:-5deg">
+        <img src="image4.jpeg" class="photo" style="--rot:8deg">
+        <img src="image5.jpeg" class="photo" style="--rot:-7deg">
+        <img src="image6.jpeg" class="photo" style="--rot:5deg">
+
+        <div class="center-message">
+            <p>
+                You're the most beautiful soul ever, I never expected to meet someone like you.
+                I Love you a lot. You're the most beautiful person that has walked this earth,
+                the smartest person ever, the funniest I will ever meet, the cutest girl, and
+                finally, the best bestfriend I could ever ask for. I love you.
+                (and sorry I am sure I probably have missed out a few things hehe).
+            </p>
+        </div>
+
+        <img src="image7.jpeg" class="photo" style="--rot:-4deg">
+        <img src="image8.jpeg" class="photo" style="--rot:7deg">
+        <img src="image9.jpeg" class="photo" style="--rot:-9deg">
+        <img src="image10.jpeg" class="photo" style="--rot:4deg">
+        <img src="image11.jpeg" class="photo" style="--rot:-6deg">
+        <img src="image12.jpeg" class="photo" style="--rot:8deg">
+        <img src="image13.jpeg" class="photo" style="--rot:-5deg">
+        <img src="image14.jpeg" class="photo" style="--rot:6deg">
+        <img src="image15.jpeg" class="photo" style="--rot:-7deg">
+        <img src="image16.jpeg" class="photo" style="--rot:5deg">
+        <img src="image17.jpeg" class="photo" style="--rot:-8deg">
+               
+    </div>
+
+    <button class="prev" onclick="showPage('page2')">
+        ← Previous
+    </button>
+
+</section>
+
+<script>
+
+const reasons = {
+1:`Your Beautiful Smile`,
+2:`Your warm love`,
+3:`You seriously thought just 3? look down...`
+};
+
+let currentReason = null;
+
+function showReason(number){
+
+const card = document.getElementById('reasonCard');
+
+if(currentReason === number){
+card.innerHTML = 'Click a button above ❤️';
+currentReason = null;
+return;
+}
+
+card.innerHTML = reasons[number];
+currentReason = number;
+}
+
+
+function showPage(id){
+
+    const pages = document.querySelectorAll('.page');
+
+    pages.forEach(page=>{
+        page.classList.remove('active');
+    });
+
+    setTimeout(()=>{
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({
+            top:0,
+            behavior:'smooth'
+        });
+    },100);
+}
+</script>
+
+</body>
+</html>
